@@ -3,11 +3,15 @@ name = "saezuri"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
+description = "bengara で作るミニブログのサンプル"
+publish = false
 autobins = false
 autotests = false
 default-run = "saezuri"
 
 [dependencies]
+# sqlite: データベース（SQLite）を使う
+# view:   テンプレート（resources/views/*.html）を使う
 bengara = { version = "0.1.0-alpha.1", features = ["sqlite", "view"] }
 
 [build-dependencies]

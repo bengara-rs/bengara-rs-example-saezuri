@@ -1,0 +1,238 @@
+/*
+ * さえずりの見た目。手書きの CSS 1 枚だけです（ビルドの道具は使いません）。
+ * public/ のファイルは、リリースビルドでは実行ファイルに埋め込まれます。
+ */
+
+:root {
+  color-scheme: light dark;
+  --fg: #1b1917;
+  --muted: #6b6560;
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --line: #e4ded5;
+  --accent: #9c3d2e;
+  --accent-fg: #ffffff;
+  --danger: #b42318;
+  --ok: #2f7d4f;
+  --radius: .6rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #f2efe9;
+    --muted: #a8a19a;
+    --bg: #17150f;
+    --card: #221f19;
+    --line: #3a352d;
+    --accent: #e07a5f;
+    --accent-fg: #17150f;
+    --danger: #f97066;
+    --ok: #6fcf97;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+
+a { color: var(--accent); }
+
+h1, h2 { margin: 0 0 1rem; line-height: 1.3; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; }
+
+/* ---- 上の帯 ---- */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1.25rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-links a { color: var(--fg); text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+.nav-links form { margin: 0; }
+
+/* ---- 枠 ---- */
+
+.container {
+  max-width: 40rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ---- フォーム ---- */
+
+.form { display: flex; flex-direction: column; gap: .35rem; }
+.form label { font-weight: 600; margin-top: .5rem; }
+
+input, textarea {
+  width: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+textarea { resize: vertical; }
+
+input:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-actions.end { justify-content: flex-end; }
+
+.error { margin: 0; color: var(--danger); font-size: .9rem; }
+.saved { color: var(--ok); font-size: .9rem; }
+.hint { margin-top: 0; color: var(--muted); font-size: .9rem; }
+
+/* ---- ボタン ---- */
+
+.button {
+  display: inline-block;
+  padding: .5rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover { filter: brightness(1.08); }
+.button.secondary { background: transparent; color: var(--accent); }
+.button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+/* リンクのように見えるボタン（ログアウト・消す） */
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link:hover { text-decoration: underline; }
+.link.danger { color: var(--danger); }
+
+/* ---- タイムライン ---- */
+
+.timeline { padding: 0; }
+
+.post {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.post:last-child { border-bottom: 0; }
+
+.post-header {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+}
+
+.post-author { font-weight: 700; }
+.post-meta { color: var(--muted); font-size: .85rem; }
+
+.post-message {
+  margin: .35rem 0 0;
+  /* 改行をそのまま出す。HTML に <br> を入れずに済む。 */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: .5rem;
+  font-size: .9rem;
+}
+
+.post-actions form { margin: 0; }
+
+.empty {
+  margin: 0;
+  padding: 1.25rem;
+  color: var(--muted);
+}
+
+.danger-zone { border-color: var(--danger); }
+
+/* ---- 最初の画面 ---- */
+
+.welcome {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.welcome-main { padding: 2rem; max-width: 36rem; text-align: center; }
+.welcome-title { font-size: clamp(2.5rem, 8vw, 3.5rem); color: var(--accent); margin-bottom: .5rem; }
+.welcome-lead { font-size: 1.1rem; }
+.welcome-actions { display: flex; justify-content: center; gap: .75rem; margin: 1.5rem 0; }
+.welcome-note { color: var(--muted); font-size: .85rem; }
+
+/* ---- 登録・ログイン ---- */
+
+.guest {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.guest-brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 1rem;
+}
+
+.guest-card { width: 100%; max-width: 26rem; }

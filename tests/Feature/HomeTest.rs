@@ -1,8 +1,8 @@
+//! 最初の画面と、生存確認。
+
 #[bengara::test]
-async fn トップページが表示される() {
-    // 画面に出るのは `APP_NAME`。`.env` の値によらないよう、設定から読んで比べる。
-    let name = bengara::config::<bengara::AppConfig>().name.clone();
-    get("/").await.assert_ok().assert_see(&name);
+async fn 最初の画面が出る() {
+    get("/").await.assert_ok().assert_see("さえずり");
 }
 
 #[bengara::test]
@@ -13,4 +13,12 @@ async fn 生存確認が応答する() {
 #[bengara::test]
 async fn 無いページは404になる() {
     get("/no-such-page").await.assert_status(404);
+}
+
+#[bengara::test]
+async fn css_を配る() {
+    get("/css/app.css")
+        .await
+        .assert_ok()
+        .assert_header("content-type", "text/css; charset=utf-8");
 }
