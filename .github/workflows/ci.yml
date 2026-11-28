@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop ]
+    # 文書だけの変更では動かさない（テストは .md を読まない）。
+    paths-ignore: [ "**.md", "docs/**", ".memo/**" ]
+  pull_request:
+    paths-ignore: [ "**.md", "docs/**", ".memo/**" ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+# 同じブランチに続けて push したら、前の実行を止める。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+
+      # 整形。src/ が無いので `cargo fmt` は main.rs などしか拾わない。
+      # git に入っている .rs を rustfmt に直接渡す。結果は OS で変わらないので Linux だけ。
+      - name: 整形（rustfmt）
+        if: runner.os == 'Linux'
+        shell: bash
+        run: git ls-files '*.rs' | xargs rustfmt --check --edition 2024
+
+      # テストは .env が無くても動く（テスト用の鍵と APP_ENV=testing が入る）。
+      - run: cargo build
+      - run: cargo test
+      # 警告は 1 件でも落とす。テストのコードも見る。
+      - run: cargo clippy --all-targets -- -D warnings
+
+      # 手元の最初の手順と同じ順に、コマンドが通ることを確かめる。
+      - name: .env を作る
+        shell: bash
+        run: cp .env.example .env
+      - run: cargo run -- key:generate
+      - run: cargo run -- storage:init
+      - run: cargo run -- migrate --seed
+      - run: cargo run -- migrate:status
+      - run: cargo run -- route:list
+      - run: cargo run -- queue:work --once
