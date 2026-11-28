@@ -17,7 +17,7 @@
     <a class="nav-brand" href="{{ route('posts.index') }}">さえずり</a>
     <nav class="nav-links">
       <a href="{{ route('posts.index') }}">タイムライン</a>
-      <span>{{ user.name }}</span>
+      <a href="{{ route('profile.edit') }}">{{ user.name }}</a>
       <form method="post" action="{{ route('logout') }}">
         {{ csrf_field() }}
         <button type="submit" class="link">ログアウト</button>

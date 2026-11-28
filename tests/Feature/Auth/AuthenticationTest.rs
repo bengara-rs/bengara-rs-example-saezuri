@@ -56,6 +56,23 @@ async fn 違うパスワードではログインできない() {
 }
 
 #[bengara::test]
+async fn ログインが要る画面は_ログイン後に元の画面へ戻る() {
+    let _db = refresh_database().await;
+    let alice = create_user("アリス", "alice@example.com").await;
+
+    client.get("/profile").await.assert_redirect("/login");
+
+    submit(
+        &client,
+        "/login",
+        "/login",
+        &[("email", &alice.email), ("password", PASSWORD)],
+    )
+    .await
+    .assert_redirect("/profile");
+}
+
+#[bengara::test]
 async fn ログアウトできる() {
     let _db = refresh_database().await;
     let alice = create_user("アリス", "alice@example.com").await;

@@ -6,9 +6,9 @@
 //! 読み替えないので、直す・消すも POST のルートで受けます（Laravel では PATCH / DELETE）。
 
 use crate::app::http::controllers::auth::{
-    AuthenticatedSessionController, RegisteredUserController,
+    AuthenticatedSessionController, PasswordController, RegisteredUserController,
 };
-use crate::app::http::controllers::{HomeController, PostController};
+use crate::app::http::controllers::{HomeController, PostController, ProfileController};
 use bengara::prelude::*;
 
 pub fn routes() {
@@ -37,5 +37,12 @@ pub fn routes() {
         Route::get("/posts/{post}/edit", PostController::edit).name("posts.edit");
         Route::post("/posts/{post}", PostController::update).name("posts.update");
         Route::post("/posts/{post}/delete", PostController::destroy).name("posts.destroy");
+
+        // プロフィール。
+        Route::get("/profile", ProfileController::edit).name("profile.edit");
+        Route::post("/profile", ProfileController::update).name("profile.update");
+        Route::get("/profile/delete", ProfileController::delete).name("profile.delete");
+        Route::post("/profile/delete", ProfileController::destroy).name("profile.destroy");
+        Route::post("/password", PasswordController::update).name("password.update");
     });
 }

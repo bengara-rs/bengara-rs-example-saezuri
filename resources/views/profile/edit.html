@@ -1,0 +1,60 @@
+{#
+  プロフィールの画面。Laravel Breeze の profile/edit.blade.php に当たります。
+  名前とメールアドレス・パスワードの 2 つのフォームと、退会の画面へのリンクを並べます。
+  コントローラから user と status（保存した直後の一言。無ければ null）を受け取ります。
+#}
+{% extends "layouts.app" %}
+
+{% block title %}プロフィール{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>プロフィール</h2>
+  <form method="post" action="{{ route('profile.update') }}" class="form">
+    {{ csrf_field() }}
+
+    <label for="name">名前</label>
+    <input id="name" type="text" name="name" value="{{ old('name', user.name) }}" required autocomplete="name">
+    {% if errors.has('name') %}<p class="error">{{ errors.first('name') }}</p>{% endif %}
+
+    <label for="email">メールアドレス</label>
+    <input id="email" type="email" name="email" value="{{ old('email', user.email) }}" required autocomplete="username">
+    {% if errors.has('email') %}<p class="error">{{ errors.first('email') }}</p>{% endif %}
+
+    <div class="form-actions end">
+      {% if status == 'profile-updated' %}<span class="saved">保存しました。</span>{% endif %}
+      <button type="submit" class="button">保存する</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>パスワードを変える</h2>
+  <p class="hint">変えると、ほかの端末のログインは切れます。</p>
+  <form method="post" action="{{ route('password.update') }}" class="form">
+    {{ csrf_field() }}
+
+    <label for="current_password">いまのパスワード</label>
+    <input id="current_password" type="password" name="current_password" required autocomplete="current-password">
+    {% if errors.has('current_password') %}<p class="error">{{ errors.first('current_password') }}</p>{% endif %}
+
+    <label for="password">新しいパスワード（8 文字以上）</label>
+    <input id="password" type="password" name="password" required autocomplete="new-password">
+    {% if errors.has('password') %}<p class="error">{{ errors.first('password') }}</p>{% endif %}
+
+    <label for="password_confirmation">新しいパスワード（確認）</label>
+    <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
+
+    <div class="form-actions end">
+      {% if status == 'password-updated' %}<span class="saved">変えました。</span>{% endif %}
+      <button type="submit" class="button">変える</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>退会する</h2>
+  <p class="hint">退会すると、あなたのさえずりもすべて消えます。</p>
+  <a class="button danger" href="{{ route('profile.delete') }}">退会の手続きへ</a>
+</section>
+{% endblock %}
