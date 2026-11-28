@@ -1,0 +1,28 @@
+{#
+  ログインの画面。Laravel Breeze の auth/login.blade.php に当たります。
+  検査に落ちて戻ってきたときは、errors に理由が、old() に前の入力が入っています。
+#}
+{% extends "layouts.guest" %}
+
+{% block title %}ログイン{% endblock %}
+
+{% block content %}
+<h1>ログイン</h1>
+
+<form method="post" action="{{ route('login.store') }}" class="form">
+  {{ csrf_field() }}
+
+  <label for="email">メールアドレス</label>
+  <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username">
+  {% if errors.has('email') %}<p class="error">{{ errors.first('email') }}</p>{% endif %}
+
+  <label for="password">パスワード</label>
+  <input id="password" type="password" name="password" required autocomplete="current-password">
+  {% if errors.has('password') %}<p class="error">{{ errors.first('password') }}</p>{% endif %}
+
+  <div class="form-actions">
+    <a href="{{ route('register') }}">まだ登録していない方</a>
+    <button type="submit" class="button">ログイン</button>
+  </div>
+</form>
+{% endblock %}

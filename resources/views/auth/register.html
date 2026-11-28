@@ -1,0 +1,34 @@
+{#
+  登録の画面。Laravel Breeze の auth/register.blade.php に当たります。
+#}
+{% extends "layouts.guest" %}
+
+{% block title %}新しく登録{% endblock %}
+
+{% block content %}
+<h1>新しく登録</h1>
+
+<form method="post" action="{{ route('register.store') }}" class="form">
+  {{ csrf_field() }}
+
+  <label for="name">名前</label>
+  <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus autocomplete="name">
+  {% if errors.has('name') %}<p class="error">{{ errors.first('name') }}</p>{% endif %}
+
+  <label for="email">メールアドレス</label>
+  <input id="email" type="email" name="email" value="{{ old('email') }}" required autocomplete="username">
+  {% if errors.has('email') %}<p class="error">{{ errors.first('email') }}</p>{% endif %}
+
+  <label for="password">パスワード（8 文字以上）</label>
+  <input id="password" type="password" name="password" required autocomplete="new-password">
+  {% if errors.has('password') %}<p class="error">{{ errors.first('password') }}</p>{% endif %}
+
+  <label for="password_confirmation">パスワード（確認）</label>
+  <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password">
+
+  <div class="form-actions">
+    <a href="{{ route('login') }}">登録済みの方</a>
+    <button type="submit" class="button">登録する</button>
+  </div>
+</form>
+{% endblock %}

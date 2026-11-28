@@ -5,8 +5,8 @@ use bengara::prelude::*;
 pub struct HomeController;
 
 impl HomeController {
-    /// ようこその画面。テンプレート resources/views/welcome.html を描いて返します。
+    /// ようこその画面。ログインしているかで、出すリンクを変えます。
     pub async fn index(req: Request) -> Result<Response> {
-        req.view("welcome", ())
+        req.view("welcome", json!({ "logged_in": req.auth().check() }))
     }
 }
