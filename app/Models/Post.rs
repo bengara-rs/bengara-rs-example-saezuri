@@ -45,4 +45,9 @@ impl Post {
     pub fn user(&self) -> ModelQuery<User> {
         User::query().where_(User::ID, self.user_id)
     }
+
+    /// 書いた後に直したか。`save()` は直すたびに `updated_at` だけを進めます。
+    pub fn is_edited(&self) -> bool {
+        self.updated_at != self.created_at
+    }
 }

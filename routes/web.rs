@@ -1,6 +1,9 @@
 //! 画面のルート。Laravel の routes/web.php に当たります。
 //!
 //! 一覧は `cargo artisan route:list` で見られます。
+//!
+//! HTML のフォームが送れるのは GET と POST だけです。bengara はフォームの `_method` を
+//! 読み替えないので、直す・消すも POST のルートで受けます（Laravel では PATCH / DELETE）。
 
 use crate::app::http::controllers::auth::{
     AuthenticatedSessionController, RegisteredUserController,
@@ -28,8 +31,11 @@ pub fn routes() {
     Route::middleware("auth").group(|| {
         Route::post("/logout", AuthenticatedSessionController::destroy).name("logout");
 
-        // 投稿。
+        // 投稿。Laravel の `Route::resource('posts', ..)->only([..])` に当たる 5 本。
         Route::get("/posts", PostController::index).name("posts.index");
         Route::post("/posts", PostController::store).name("posts.store");
+        Route::get("/posts/{post}/edit", PostController::edit).name("posts.edit");
+        Route::post("/posts/{post}", PostController::update).name("posts.update");
+        Route::post("/posts/{post}/delete", PostController::destroy).name("posts.destroy");
     });
 }

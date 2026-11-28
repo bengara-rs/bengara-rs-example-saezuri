@@ -23,10 +23,23 @@
       <header class="post-header">
         <span class="post-author">{{ post.author }}</span>
         <span class="post-meta">
-          {{ post.posted }}
+          {{ post.posted }}{% if post.edited %} ・ 編集済み{% endif %}
         </span>
       </header>
       <p class="post-message">{{ post.message }}</p>
+      {% if post.can_update or post.can_delete %}
+        <footer class="post-actions">
+          {% if post.can_update %}
+            <a href="{{ route('posts.edit', {'post': post.id}) }}">直す</a>
+          {% endif %}
+          {% if post.can_delete %}
+            <form method="post" action="{{ route('posts.destroy', {'post': post.id}) }}" onsubmit="return confirm('このさえずりを消しますか？')">
+              {{ csrf_field() }}
+              <button type="submit" class="link danger">消す</button>
+            </form>
+          {% endif %}
+        </footer>
+      {% endif %}
     </article>
   {% else %}
     <p class="empty">まださえずりがありません。最初のひとことをどうぞ。</p>

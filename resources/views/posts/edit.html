@@ -1,0 +1,20 @@
+{#
+  投稿を直す画面。コントローラから user と post（id と message）を受け取ります。
+  検査に落ちて戻ってきたときは、old() の入力を出します。
+#}
+{% extends "layouts.app" %}
+
+{% block title %}さえずりを直す{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ route('posts.update', {'post': post.id}) }}" class="card form">
+  {{ csrf_field() }}
+  <label for="message">さえずりを直す</label>
+  <textarea id="message" name="message" rows="3" maxlength="255">{{ old('message', post.message) }}</textarea>
+  {% if errors.has('message') %}<p class="error">{{ errors.first('message') }}</p>{% endif %}
+  <div class="form-actions">
+    <a href="{{ route('posts.index') }}">やめる</a>
+    <button type="submit" class="button">保存する</button>
+  </div>
+</form>
+{% endblock %}
