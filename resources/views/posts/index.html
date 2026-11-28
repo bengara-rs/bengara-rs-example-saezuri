@@ -1,0 +1,48 @@
+{#
+  タイムライン。投稿の欄と、新しい順の投稿を出します。
+  コントローラから user（ログイン中の人）と posts（PostItem の一覧）を受け取ります。
+#}
+{% extends "layouts.app" %}
+
+{% block title %}タイムライン{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ route('posts.store') }}" class="card form">
+  {{ csrf_field() }}
+  <label for="message">いま、どうしてる？</label>
+  <textarea id="message" name="message" rows="3" maxlength="255" placeholder="ひとこと（255 文字まで）">{{ old('message') }}</textarea>
+  {% if errors.has('message') %}<p class="error">{{ errors.first('message') }}</p>{% endif %}
+  <div class="form-actions end">
+    <button type="submit" class="button">さえずる</button>
+  </div>
+</form>
+
+<section class="card timeline">
+  {% for post in posts %}
+    <article class="post">
+      <header class="post-header">
+        <span class="post-author">{{ post.author }}</span>
+        <span class="post-meta">
+          {{ post.posted }}{% if post.edited %} ・ 編集済み{% endif %}
+        </span>
+      </header>
+      <p class="post-message">{{ post.message }}</p>
+      {% if post.can_update or post.can_delete %}
+        <footer class="post-actions">
+          {% if post.can_update %}
+            <a href="{{ route('posts.edit', {'post': post.id}) }}">直す</a>
+          {% endif %}
+          {% if post.can_delete %}
+            <form method="post" action="{{ route('posts.destroy', {'post': post.id}) }}" onsubmit="return confirm('このさえずりを消しますか？')">
+              {{ csrf_field() }}
+              <button type="submit" class="link danger">消す</button>
+            </form>
+          {% endif %}
+        </footer>
+      {% endif %}
+    </article>
+  {% else %}
+    <p class="empty">まださえずりがありません。最初のひとことをどうぞ。</p>
+  {% endfor %}
+</section>
+{% endblock %}

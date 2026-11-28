@@ -1,0 +1,27 @@
+{#
+  退会を確かめる画面。パスワードを入れてもらってから消します。
+  プロフィールの画面と分けているのは、検査に落ちた理由（errors）が 1 つの袋だからです。
+  同じ画面に置くと、パスワードの変更の「password」の理由と混ざります。
+#}
+{% extends "layouts.app" %}
+
+{% block title %}退会する{% endblock %}
+
+{% block content %}
+<section class="card danger-zone">
+  <h2>退会する</h2>
+  <p class="hint">あなたのさえずりもすべて消えます。元には戻せません。</p>
+  <form method="post" action="{{ route('profile.destroy') }}" class="form">
+    {{ csrf_field() }}
+
+    <label for="password">確認のため、パスワードを入れてください</label>
+    <input id="password" type="password" name="password" required autofocus autocomplete="current-password">
+    {% if errors.has('password') %}<p class="error">{{ errors.first('password') }}</p>{% endif %}
+
+    <div class="form-actions">
+      <a href="{{ route('profile.edit') }}">やめる</a>
+      <button type="submit" class="button danger">退会する</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

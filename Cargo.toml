@@ -1,0 +1,31 @@
+[package]
+name = "saezuri"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "bengara で作るミニブログのサンプル"
+publish = false
+autobins = false
+autotests = false
+default-run = "saezuri"
+
+[dependencies]
+# sqlite: データベース（SQLite）を使う
+# view:   テンプレート（resources/views/*.html）を使う
+bengara = { version = "0.1.0-alpha.1", features = ["sqlite", "view"] }
+
+[build-dependencies]
+bengara-build = "0.1.0-alpha.1"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[[bin]]
+name = "saezuri"
+path = "main.rs"
+
+[[bin]]
+name = "artisan"
+path = "artisan.rs"
