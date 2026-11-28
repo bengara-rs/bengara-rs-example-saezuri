@@ -1,0 +1,8 @@
+/target
+/.env
+/storage/framework
+/database/*.sqlite
+/database/*.sqlite-shm
+/database/*.sqlite-wal
+/.idea
+/.vscode
