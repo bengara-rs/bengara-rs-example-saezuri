@@ -8,6 +8,7 @@ use bengara::Carbon;
 use bengara::prelude::*;
 use bengara::serde::Serialize;
 
+use crate::app::events::PostCreated;
 use crate::app::helpers::time_ago;
 use crate::app::models::{Post, User};
 use crate::app::policies::PostPolicy;
@@ -55,6 +56,9 @@ impl PostController {
 
         let mut post = Post::new(&user, input.get("message"));
         post.save().await?;
+
+        // 「投稿ができた」と知らせる。聞く側が、ほかの人へのメールをキューに積む。
+        PostCreated::dispatch(&post).await?;
 
         redirect().route("posts.index")
     }

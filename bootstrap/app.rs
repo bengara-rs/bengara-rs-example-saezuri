@@ -3,6 +3,7 @@
 use bengara::auth::RedirectIfAuthenticated;
 use bengara::prelude::*;
 
+use crate::app::events::PostCreated;
 use crate::app::models::User;
 
 pub fn app() -> Application {
@@ -24,6 +25,13 @@ pub fn app() -> Application {
                 // throttle: 1 分に 5 回まで。ログインの総当たりを防ぐ。
                 // by_ip で、接続元のアドレスごとに数える。
                 .alias("throttle", Throttle::per_minute(5).by_ip())
+        })
+        .with_events(|e| {
+            // 「投稿ができた」を聞く側。登録しないと呼ばれません。
+            e.listen_json(
+                PostCreated::NAME,
+                crate::app::listeners::send_post_created_notifications::handle,
+            )
         })
         .with_routing(|r| r.web(crate::routes::web::routes).health("/up"))
         .create()
