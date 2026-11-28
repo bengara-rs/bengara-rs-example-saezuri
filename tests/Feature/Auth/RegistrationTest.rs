@@ -26,10 +26,10 @@ async fn 登録するとログインしてタイムラインへ移る() {
         ],
     )
     .await
-    .assert_redirect("/");
+    .assert_redirect("/posts");
 
-    // ログインできている。
-    client.get("/").await.assert_see("ログインしています。");
+    // ログインできているので、タイムラインが開ける。
+    client.get("/posts").await.assert_ok().assert_see("アリス");
 
     // メールアドレスは小文字にそろえて保存する。パスワードは平文で残さない。
     let user = User::query().first().await.unwrap().unwrap();

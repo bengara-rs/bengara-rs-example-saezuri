@@ -13,7 +13,7 @@
 use bengara::prelude::*;
 use bengara::testing::{TestClient, TestResponse};
 
-use crate::app::models::User;
+use crate::app::models::{Post, User};
 
 /// テストの利用者のパスワード。
 pub const PASSWORD: &str = "password";
@@ -23,6 +23,13 @@ pub async fn create_user(name: &str, email: &str) -> User {
     let mut user = User::register(name, email, PASSWORD).await.unwrap();
     user.save().await.unwrap();
     user
+}
+
+/// 保存済みの投稿を 1 件作る。
+pub async fn create_post(user: &User, message: &str) -> Post {
+    let mut post = Post::new(user, message);
+    post.save().await.unwrap();
+    post
 }
 
 /// `page` を開いてトークンを読み、`action` へフォームを POST する。
@@ -59,7 +66,7 @@ pub async fn login(client: &TestClient, user: &User) {
         &[("email", &user.email), ("password", PASSWORD)],
     )
     .await
-    .assert_redirect("/");
+    .assert_redirect("/posts");
 }
 
 /// HTML の中から CSRF のトークン（`name="_token" value="..."`）を読み取る。

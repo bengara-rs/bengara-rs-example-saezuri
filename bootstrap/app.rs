@@ -19,8 +19,8 @@ pub fn app() -> Application {
                     "auth",
                     Authenticate::redirect_to("/login").provider::<User>(),
                 )
-                // guest: ログイン中なら最初の画面へ転送する（登録・ログインの画面に付ける）。
-                .alias("guest", RedirectIfAuthenticated::redirect_to("/"))
+                // guest: ログイン中なら /posts へ転送する（登録・ログインの画面に付ける）。
+                .alias("guest", RedirectIfAuthenticated::redirect_to("/posts"))
                 // throttle: 1 分に 5 回まで。ログインの総当たりを防ぐ。
                 // by_ip で、接続元のアドレスごとに数える。
                 .alias("throttle", Throttle::per_minute(5).by_ip())

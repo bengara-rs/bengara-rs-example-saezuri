@@ -36,8 +36,7 @@ impl AuthenticatedSessionController {
         // ログインが要る画面から飛ばされてきたなら、その画面へ戻す（Laravel の intended）。
         match req.session().intended() {
             Some(path) => redirect().to(path),
-            // 投稿の画面はまだ無いので、いったん最初の画面へ戻す。
-            None => redirect().route("home"),
+            None => redirect().route("posts.index"),
         }
     }
 

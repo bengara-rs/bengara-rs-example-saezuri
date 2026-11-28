@@ -10,7 +10,7 @@ async fn ログインの画面が出る() {
 #[bengara::test]
 async fn 正しいパスワードでログインできる() {
     let _db = refresh_database().await;
-    create_user("アリス", "alice@example.com").await;
+    let alice = create_user("アリス", "alice@example.com").await;
 
     // メールアドレスの大文字小文字は問わない。
     submit(
@@ -20,9 +20,13 @@ async fn 正しいパスワードでログインできる() {
         &[("email", "ALICE@example.com"), ("password", PASSWORD)],
     )
     .await
-    .assert_redirect("/");
+    .assert_redirect("/posts");
 
-    client.get("/").await.assert_see("ログインしています。");
+    client
+        .get("/posts")
+        .await
+        .assert_ok()
+        .assert_see(&alice.name);
 }
 
 #[bengara::test]
@@ -48,10 +52,7 @@ async fn 違うパスワードではログインできない() {
         .await
         .assert_see("メールアドレスかパスワードが違います。")
         .assert_see("alice@example.com");
-    client
-        .get("/")
-        .await
-        .assert_dont_see("ログインしています。");
+    client.get("/posts").await.assert_redirect("/login");
 }
 
 #[bengara::test]
@@ -60,13 +61,10 @@ async fn ログアウトできる() {
     let alice = create_user("アリス", "alice@example.com").await;
     login(&client, &alice).await;
 
-    submit(&client, "/", "/logout", &[])
+    submit(&client, "/posts", "/logout", &[])
         .await
         .assert_redirect("/");
-    client
-        .get("/")
-        .await
-        .assert_dont_see("ログインしています。");
+    client.get("/posts").await.assert_redirect("/login");
 }
 
 #[bengara::test]
@@ -75,8 +73,8 @@ async fn ログイン中は登録とログインの画面へ行けない() {
     let alice = create_user("アリス", "alice@example.com").await;
     login(&client, &alice).await;
 
-    client.get("/login").await.assert_redirect("/");
-    client.get("/register").await.assert_redirect("/");
+    client.get("/login").await.assert_redirect("/posts");
+    client.get("/register").await.assert_redirect("/posts");
 }
 
 #[bengara::test]

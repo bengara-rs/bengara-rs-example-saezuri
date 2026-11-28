@@ -2,16 +2,16 @@
 //!
 //! 一覧は `cargo artisan route:list` で見られます。
 
-use crate::app::http::controllers::HomeController;
 use crate::app::http::controllers::auth::{
     AuthenticatedSessionController, RegisteredUserController,
 };
+use crate::app::http::controllers::{HomeController, PostController};
 use bengara::prelude::*;
 
 pub fn routes() {
     Route::get("/", HomeController::index).name("home");
 
-    // ログインしていない人だけ（ログイン中なら最初の画面へ転送）。
+    // ログインしていない人だけ（ログイン中なら /posts へ転送）。
     // 登録とログインの送信には、総当たり対策の回数の制限も付ける。
     Route::middleware("guest").group(|| {
         Route::get("/register", RegisteredUserController::create).name("register");
@@ -27,5 +27,9 @@ pub fn routes() {
     // ログインしている人だけ（していなければ /login へ転送）。
     Route::middleware("auth").group(|| {
         Route::post("/logout", AuthenticatedSessionController::destroy).name("logout");
+
+        // 投稿。
+        Route::get("/posts", PostController::index).name("posts.index");
+        Route::post("/posts", PostController::store).name("posts.store");
     });
 }

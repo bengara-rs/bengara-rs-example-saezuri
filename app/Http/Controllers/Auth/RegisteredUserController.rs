@@ -40,7 +40,6 @@ impl RegisteredUserController {
         }
 
         req.auth().login(&user)?;
-        // 投稿の画面はまだ無いので、いったん最初の画面へ戻す。
-        redirect().route("home")
+        redirect().route("posts.index")
     }
 }

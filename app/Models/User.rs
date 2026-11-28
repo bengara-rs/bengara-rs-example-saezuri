@@ -7,6 +7,8 @@ use bengara::Carbon;
 use bengara::prelude::*;
 use bengara::serde::Serialize;
 
+use crate::app::models::Post;
+
 #[derive(Model, Serialize, Debug, Clone)]
 #[serde(crate = "bengara::serde")]
 #[model(table = "users", columns)]
@@ -51,6 +53,11 @@ impl User {
             created_at: Carbon::now(),
             updated_at: Carbon::now(),
         })
+    }
+
+    /// この人の投稿（Laravel の hasMany）。
+    pub fn posts(&self) -> ModelQuery<Post> {
+        Post::query().where_(Post::USER_ID, self.id)
     }
 
     /// メールアドレスがもう使われているか。`except` の人は数えない（自分のアドレスを残すとき）。

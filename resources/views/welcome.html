@@ -18,11 +18,7 @@
 
     <div class="welcome-actions">
       {% if logged_in %}
-        <p>ログインしています。</p>
-        <form method="post" action="{{ route('logout') }}">
-          {{ csrf_field() }}
-          <button type="submit" class="button secondary">ログアウト</button>
-        </form>
+        <a class="button" href="{{ route('posts.index') }}">タイムラインへ</a>
       {% else %}
         <a class="button" href="{{ route('login') }}">ログイン</a>
         <a class="button secondary" href="{{ route('register') }}">新しく登録</a>

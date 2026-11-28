@@ -1,0 +1,32 @@
+{#
+  ログインしている人の画面の枠。Laravel Breeze の layouts/app.blade.php に当たります。
+  使う画面は {% extends "layouts.app" %} と書き、title と content の 2 つの block を埋めます。
+  コントローラからは user（ログイン中の人）を渡します。
+#}
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - さえずり</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="nav-brand" href="{{ route('posts.index') }}">さえずり</a>
+    <nav class="nav-links">
+      <a href="{{ route('posts.index') }}">タイムライン</a>
+      <span>{{ user.name }}</span>
+      <form method="post" action="{{ route('logout') }}">
+        {{ csrf_field() }}
+        <button type="submit" class="link">ログアウト</button>
+      </form>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

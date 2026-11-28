@@ -13,7 +13,7 @@ async fn ログインしていなければ登録とログインの入口が出�
 }
 
 #[bengara::test]
-async fn ログインしていればログアウトのボタンが出る() {
+async fn ログインしていればタイムラインへの入口が出る() {
     let _db = refresh_database().await;
     let alice = create_user("アリス", "alice@example.com").await;
     login(&client, &alice).await;
@@ -22,8 +22,7 @@ async fn ログインしていればログアウトのボタンが出る() {
         .get("/")
         .await
         .assert_ok()
-        .assert_see("ログインしています。")
-        .assert_see(r#"action="/logout""#)
+        .assert_see(r#"href="/posts""#)
         .assert_dont_see(r#"href="/register""#);
 }
 
