@@ -1,5 +1,12 @@
 # さえずり（saezuri）
 
+> **bengara（紅殻）の開発は終了しました（2026-12-02）。**
+>
+> - 2026-12-01 に、Laravel 公式が Rust 版のフレームワーク「Laravel Rust」の最初のベータ版を出しました（[Introducing Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust)）。
+> - 「Laravel と同じ書き味で Rust を書く」という bengara の目的は、公式のもので果たせるようになりました。
+> - bengara も、このサンプルも、今後は機能の追加と不具合の修正をしません。記録として残します。
+> - これから始める方は、Laravel Rust を使ってください。
+
 [bengara（紅殻）](https://github.com/bengara-rs/bengara-rs) で作った、小さなミニブログです。
 bengara でどう書くかを見せるためのサンプルです。
 
